@@ -1,11 +1,21 @@
-import { patient } from "../lib/mock";
+"use client";
+
+import { patient, patientContext } from "../lib/mock";
+import { buildSessionReviewExport, downloadSessionReviewJson } from "../lib/session-export";
 
 export default function Home() {
+  const handleDownload = () => {
+    downloadSessionReviewJson(buildSessionReviewExport({ patient, context: patientContext }));
+  };
+
   return (
     <main className="shell">
       <header className="topbar">
         <div><div className="brand">U1 <span>NeuroSignal</span></div><div className="sub">Clinician longitudinal review • Research prototype</div></div>
-        <div className="status"><i /> Local-first</div>
+        <div className="topbar-actions">
+          <button className="download" type="button" onClick={handleDownload}>Download session review (JSON)</button>
+          <div className="status"><i /> Local-first</div>
+        </div>
       </header>
 
       <section className="hero">
@@ -24,7 +34,7 @@ export default function Home() {
 
       <section className="panel two">
         <div><p className="eyebrow">PATIENT CONTEXT</p><h2>Context stays beside the signal</h2><p className="muted">Patient-reported experience is never overwritten by inferred physiology.</p></div>
-        <div className="context"><div><small>Sleep</small><b>5.8 h</b></div><div><small>Stress check-in</small><b>7 / 10</b></div><div><small>Medication change</small><b>None reported</b></div></div>
+        <div className="context"><div><small>Sleep</small><b>{patientContext.sleepHours}</b></div><div><small>Stress check-in</small><b>{patientContext.stressCheckIn}</b></div><div><small>Medication change</small><b>{patientContext.medicationChange}</b></div></div>
       </section>
 
       <footer>Not for diagnosis, treatment selection, emergency detection, or autonomous clinical action. Every summary must remain independently reviewable by a qualified professional.</footer>
