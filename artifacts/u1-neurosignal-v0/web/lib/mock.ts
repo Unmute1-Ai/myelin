@@ -1,4 +1,26 @@
-export const patient = {
+export interface NeuroSignalMetric {
+  name: string;
+  value: string;
+  delta: string;
+  detail: string;
+}
+
+export interface NeuroSignalPatient {
+  id: string;
+  baselineDays: number;
+  usableData: number;
+  lastSync: string;
+  metrics: NeuroSignalMetric[];
+  observations: string[];
+}
+
+export interface NeuroSignalPatientContext {
+  sleepHours: string;
+  stressCheckIn: string;
+  medicationChange: string;
+}
+
+export const patient: NeuroSignalPatient = {
   id: "NS-001",
   baselineDays: 14,
   usableData: 92,
@@ -14,4 +36,10 @@ export const patient = {
     "Movement increased during part of the interval; affected windows were excluded.",
     "No diagnostic label is generated. Review context with the patient."
   ]
+};
+
+export const patientContext: NeuroSignalPatientContext = {
+  sleepHours: "5.8 h",
+  stressCheckIn: "7 / 10",
+  medicationChange: "None reported"
 };
