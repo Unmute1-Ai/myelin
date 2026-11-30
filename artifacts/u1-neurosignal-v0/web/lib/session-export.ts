@@ -46,6 +46,10 @@ export function downloadSessionReviewJson(review: SessionReviewExport): void {
   const link = document.createElement("a");
   link.href = url;
   link.download = sessionReviewFileName(review.patient.id, review.exportedAt);
+  document.body.appendChild(link);
   link.click();
-  URL.revokeObjectURL(url);
+  link.remove();
+  // Revoke on a delay: revoking synchronously after click() can cancel the
+  // download before the browser has started reading the blob.
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
