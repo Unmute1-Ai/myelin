@@ -122,7 +122,7 @@ describe("ParentMasteryCard", () => {
       />,
     );
     expect(screen.getByText(/nothing to show yet/)).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: /empty chart/ })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /blank panel/ })).toBeInTheDocument();
   });
 
   it("passes axe filled and empty", async () => {
@@ -166,7 +166,7 @@ describe("ParentSessionsCard", () => {
   it("shows the mascot empty state with no sessions", () => {
     render(<ParentSessionsCard summaries={[]} />);
     expect(screen.getByText(/No tutoring sessions yet/)).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: /empty chat window/ })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /typing indicator/ })).toBeInTheDocument();
   });
 
   it("passes axe filled and empty", async () => {

@@ -46,7 +46,7 @@ describe("LearningObjectivesCard", () => {
   it("shows the mascot empty state with no objectives", () => {
     render(<LearningObjectivesCard objectives={[]} />);
     expect(screen.getByText(/haven't picked any subjects yet/)).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: /empty chart/ })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /blank panel/ })).toBeInTheDocument();
   });
 
   it("passes axe filled and empty", async () => {
@@ -212,7 +212,7 @@ describe("RecentSessionsCard", () => {
   it("shows the mascot empty state with no sessions", () => {
     render(<RecentSessionsCard sessions={[]} />);
     expect(screen.getByText(/No sessions yet/)).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: /empty chat window/ })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /typing indicator/ })).toBeInTheDocument();
   });
 
   it("passes axe filled", async () => {
