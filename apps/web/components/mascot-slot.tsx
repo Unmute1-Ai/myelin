@@ -21,19 +21,19 @@ const VARIANTS: Record<MascotVariant, { src: string; alt: string; width: number;
   },
   welcome: {
     src: "/mascot/empty-welcome.png",
-    alt: "PRIMER mascot holding an empty speech bubble, ready to start a first conversation.",
+    alt: "PRIMER mascot raising both hands beside an empty speech bubble, ready to start a first conversation.",
     width: 1152,
     height: 896,
   },
   progress: {
     src: "/mascot/empty-progress.png",
-    alt: "PRIMER mascot beside an empty chart, waiting for your first progress to record.",
+    alt: "PRIMER mascot gesturing toward a blank panel, waiting for your first progress to record.",
     width: 1152,
     height: 896,
   },
   sessions: {
     src: "/mascot/empty-sessions.png",
-    alt: "PRIMER mascot beside an empty chat window, waiting for your first tutoring session.",
+    alt: "PRIMER mascot sitting beside a speech bubble with a typing indicator, waiting for your first tutoring session.",
     width: 1152,
     height: 896,
   },
