@@ -8,6 +8,39 @@ Myelin contains a TypeScript workspace with an Express API server, PostgreSQL/Dr
 
 **Status: development scaffold.** The repository provides application infrastructure. A complete on-device neurodivergent companion or assistive operating system is not established by these files.
 
+## Visual walkthrough
+
+The PRIMER web app (`apps/web`) running locally against the API server and a PostgreSQL database loaded with the demo seed.
+
+![Landing page](docs/walkthrough/01-home.png)
+Landing page: entry point to sign in, create an account, open the Grace companion, or change accessibility settings.
+
+![Sign in](docs/walkthrough/02-sign-in.png)
+Sign in: email and password form backed by the API's session-cookie auth.
+
+![Student dashboard](docs/walkthrough/03-student-dashboard.png)
+Student dashboard for the seeded demo learner "Jordan": learning objectives, continue-learning card, subjects, and evidence-backed progress.
+
+![Live tutor](docs/walkthrough/04-live-tutor.png)
+Live tutor: a student turn answered by the default deterministic scripted provider (no AI provider key configured).
+
+![Accessibility settings](docs/walkthrough/05-accessibility.png)
+Accessibility settings saved to the student's account: text-to-speech, captions, text size, high contrast, reduced motion, AAC quick responses, and break reminders.
+
+![Family dashboard](docs/walkthrough/06-parent-dashboard.png)
+Family dashboard (parent role): linked learner, mastery overview, session summaries without transcripts, and at-home activities.
+
+![Educator dashboard](docs/walkthrough/07-educator-dashboard.png)
+Educator dashboard: class gap report, supports, assignments, and consent-based student links (empty state, since the demo educator has no granted links).
+
+![Grace companion](docs/walkthrough/08-grace-companion.png)
+Grace companion: a Jake-only turn; MJ is not connected in this local run, and the status panel discloses that Jake is using the scripted fallback.
+
+![Student dashboard on mobile](docs/walkthrough/09-mobile-dashboard.png)
+Student dashboard at a 390x844 mobile viewport.
+
+Captured 2026-12-28 with headless Microsoft Edge (Playwright) at 1280x800 from a local run: `pnpm install`, a throwaway PostgreSQL loaded with `pnpm --filter @workspace/db db:migrate` and `db:seed`, the API (`node ./build.mjs && node ./dist/index.mjs` in `artifacts/api-server`, default scripted tutor provider), and `next dev` in `apps/web` with `API_PROXY_TARGET` and `NEXT_PUBLIC_API_BASE_URL` pointing at the local API.
+
 ## Repository map
 
 | Path | Purpose |
